@@ -1,0 +1,96 @@
+﻿@{
+    var profile = ViewBag.Profile;
+    var skills = ViewBag.Skills;
+    var projects = ViewBag.Projects;
+    var education = ViewBag.Education;
+}
+
+<!-- HERO SECTION -->
+<div class="hero-section">
+    <h1>@profile?.FullName</h1>
+    <p>@profile?.Title</p>
+</div>
+
+<div class="container mt-5">
+
+    <!-- ABOUT -->
+    <section class="mb-5">
+        <h2 class="section-title">About Me</h2>
+        <div class="cv-card">
+            <p>@profile?.AboutMe</p>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="mb-5">
+        <h2 class="section-title">Skills</h2>
+        <div class="row">
+            @if (skills != null)
+            {
+                foreach (var skill in skills)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="cv-card">
+                            <h5>@skill.Category</h5>
+                            <ul class="list-unstyled mt-3">
+                                @foreach (var item in skill.Items)
+                                {
+                                    <li>✔ @item</li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="mb-5">
+        <h2 class="section-title">Projects</h2>
+
+        @if (projects != null)
+        {
+            foreach (var project in projects)
+            {
+                <div class="cv-card">
+                    <h5>@project.Name</h5>
+                    <p>@project.Description</p>
+                    <p><strong>Tech Stack:</strong> @project.TechStack</p>
+
+                    <a href="@project.GitHubLink"
+                       target="_blank"
+                       class="btn btn-primary mt-2">
+                        View on GitHub
+                    </a>
+                </div>
+            }
+        }
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="mb-5">
+        <h2 class="section-title">Education</h2>
+
+        <div class="cv-card">
+            <h5>@education?.Degree</h5>
+            <p>@education?.Institution</p>
+            <p>@education?.Year</p>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="mb-5">
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-info">
+            <p><strong>Email:</strong> @profile?.Email</p>
+
+            <p class="mt-2">
+                <a href="@profile?.LinkedIn" target="_blank">LinkedIn</a> |
+                <a href="@profile?.GitHub" target="_blank">GitHub</a>
+            </p>
+        </div>
+    </section>
+
+</div>
